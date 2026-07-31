@@ -1,0 +1,28 @@
+SHOW TABLES;
+SELECT * FROM cars24;
+SELECT * FROM cars24 limit 10;
+SELECT COUNT(*) AS Total_Cars FROM cars24;
+SELECT name, year, selling_price FROM cars24;
+SELECT DISTINCT fuel FROM cars24;
+SELECT * FROM cars24 WHERE fuel = 'Petrol';
+SELECT * FROM cars24 WHERE fuel = 'Diesel' AND selling_price > 500000;
+SELECT * FROM cars24 WHERE year BETWEEN 2018 AND 2022;
+SELECT name, selling_price FROM cars24 ORDER BY selling_price DESC LIMIT 10;
+SELECT name, selling_price FROM cars24 ORDER BY selling_price ASC LIMIT 10;
+SELECT MAX(selling_price) AS Highest_Price FROM cars24;
+SELECT MIN(selling_price) AS Lowest_Price FROM cars24;
+SELECT AVG(selling_price) AS Average_Price FROM cars24;
+SELECT SUM(selling_price) AS Total_Value FROM cars24;
+SELECT fuel, COUNT(*) AS Total_Cars FROM cars24 GROUP BY fuel;
+SELECT fuel, AVG(selling_price) AS Average_Price FROM cars24 GROUP BY fuel;
+SELECT owner, COUNT(*) AS Total FROM cars24 GROUP BY owner;
+SELECT year,
+AVG(selling_price) AS Average_Price FROM cars24 GROUP BY year ORDER BY year;
+SELECT transmission, COUNT(*) AS Total FROM cars24 GROUP BY transmission;
+SELECT name, COUNT(*) AS Total FROM cars24 GROUP BY name ORDER BY Total DESC LIMIT 10;
+ALTER TABLE cars24 ADD COLUMN brand VARCHAR(50);
+SET SQL_SAFE_UPDATES = 0;
+UPDATE cars24 SET brand = SUBSTRING_INDEX(name, ' ', 1) where brand is null;
+SET SQL_SAFE_UPDATES = 1;
+describe cars24;
+SELECT name, brand FROM cars24 LIMIT 10;
